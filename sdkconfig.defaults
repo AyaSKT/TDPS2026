@@ -1,0 +1,23 @@
+# ==================================================================
+# sdkconfig.defaults
+# 说明：
+# 本项目将 ESP32-S3 的默认 UART0 让给 LoRa 模块（EWM22A）使用。
+# 因此必须把 ESP-IDF 的控制台输出（ESP_LOG、printf 等）切换到
+# 内置的 USB Serial/JTAG 接口，避免日志字符串通过 UART0 被
+# 误当作数据发送到 LoRa 模块。
+# 如果误触 menuconfig 丢失配置，重新 build 时会以本文件为基准。
+# ==================================================================
+
+CONFIG_IDF_TARGET="esp32s3"
+
+# 主控制台走 USB Serial/JTAG
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# 关闭辅助控制台，避免日志同时进 UART0
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# 关闭 UART0 作为控制台
+# CONFIG_ESP_CONSOLE_UART is not set
+# CONFIG_ESP_CONSOLE_UART_DEFAULT is not set
+
+# 打开 FreeRTOS 运行时统计（方便调试任务调度，可选）
+CONFIG_FREERTOS_USE_TRACE_FACILITY=y
